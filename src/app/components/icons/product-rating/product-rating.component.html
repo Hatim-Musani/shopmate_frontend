@@ -1,0 +1,9 @@
+<div class="comman-rating d-flex align-items-center" *ngIf="review != undefined">
+  <star-rating
+    [rating]="review.average"
+    [starType]="'svg'"
+    [hoverEnabled]="false"
+    [readOnly]="true">
+  </star-rating>
+  <span class="count">({{ review.total }} reviews)</span>
+</div>

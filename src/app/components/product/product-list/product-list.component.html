@@ -1,0 +1,135 @@
+<ng-container *ngIf="productData != undefined">
+  <app-page-banner [breadcumbData]="breadcumbData" [pageName]="productData.meta_data.title"></app-page-banner>
+  <section class="space-top space-extra-bottom">
+    <div class="container">
+        <ng-container *ngIf="productData?.records?.length > 0; else noData">
+        <div class="th-sort-bar">
+            <div class="row justify-content-between align-items-center">
+              <div class="col-md-6" >
+                <p class="mb-0">
+                  <ng-container *ngIf="searchValue != ''; else allResult" >
+                    Search result of: <b>{{ searchValue }}</b> <a [routerLink]="'/product'"><span class="clear-search"><i class="fa-light fa-xmark me-1"></i> Clear</span></a>
+                  </ng-container>
+                  <ng-template #allResult>
+                    <p class="mb-0"><b>All Results</b></p>
+                  </ng-template>
+                </p>
+              </div>
+              <div class="col-md-6 text-end">
+                <button class="th-btn" (click)="hideShowFilter('show')"><i class="fa-regular fa-filter-list"></i>Filters</button>
+              </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12" *ngFor="let item of productData.records">
+                <div class="product-grid list-view">
+                    <div class="box-img">
+                        <img [src]="item.media_list[0].media_url" alt="{{ item.name }}" />
+                        <ng-template [ngIf]="item.quantity == 0" [ngIfElse]="otherTag">
+                          <span class="product-tag bg-danger">OUT OF STOCK</span>
+                        </ng-template>
+                        <ng-template #otherTag>
+                          <span class="product-tag" *ngIf="item.is_feature || item.is_new">
+                            <ng-container *ngIf="item.is_feature && item.is_new">FEATURED</ng-container>
+                            <ng-container *ngIf="item.is_feature && !item.is_new">FEATURED</ng-container>
+                            <ng-container *ngIf="!item.is_feature && item.is_new">NEW</ng-container>
+                          </span>
+                        </ng-template>
+                        <div class="box-icon" [ngClass]="{'active':item.is_wishlist}"><i class="fa-regular fa-heart"></i></div>
+                        <app-product-action [product]="item"></app-product-action>
+                    </div>
+                    <div class="product-grid-content">
+                        <div class="woocommerce-product-rating">
+                          <app-product-rating [review]="item.review"></app-product-rating>
+                        </div>
+                        <h3 class="box-title mb-0"><a [routerLink]="['/product', item.slug]">{{ item.name }}</a></h3>
+                        <span class="producttext">{{ item.brands.name }} {{ item.model.name }}</span>
+                        <span class="box-price">
+                          <!-- <del><i class="fa-solid fa-indian-rupee-sign"></i>{{ item.price + 100 }} </del>  -->
+                          <i class="fa-solid fa-indian-rupee-sign"></i>{{ item.price }}</span>
+                        <div class="mb-30" [innerHTML]="item.short_description"></div>
+                        <a [routerLink]="['/product', item.slug]" class="th-btn th-icon">Shop now</a>
+                    </div>
+                </div>
+                <hr class="shop-line" />
+            </div>
+        </div>
+      </ng-container>
+      <ng-template #noData>
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <h4 class="mb-2">No Product Found.</h4>
+            <a [routerLink]="'/product'" class="th-btn">Explore More</a>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  </section>
+  <div class="modal modal-left fade" id="filterModal" tabindex="-1">
+	  <div class="modal-dialog modal-dialog-scrollable">
+		<div class="modal-content">
+		  <div class="modal-header">
+			<h5 class="modal-title">Filters</h5>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+		  </div>
+		  <div class="modal-body" *ngIf="filterData != undefined">
+        <div class="accordion" id="filterAccordion">
+          <div class="accordion-item" *ngIf="filterData?.filter_brand">
+            <h2 class="accordion-header" id="brand-heading">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#brand-collapse" aria-expanded="true" aria-controls="brand-collapse">
+                Brand & Model
+              </button>
+            </h2>
+            <div id="brand-collapse" class="accordion-collapse collapse show" aria-labelledby="brand-heading">
+              <div class="accordion-body">
+                <div class="form-group">
+                  <div class="parent-check" *ngFor="let brand of filterData.filter_brand">
+                    <ng-container *ngIf="brand?.models?.length == 1; else multipleModels">
+                      <input type="checkbox" id="m-{{ brand?.models[0].id }}" (change)="onCheckboxChange($event, 'selectedModels', brand?.models[0].id)">
+                      <label for="m-{{ brand?.models[0].id }}" class="me-3">{{ brand.name }} {{ brand?.models[0].name }}
+                      </label>
+                    </ng-container>
+                    <ng-template #multipleModels>
+                      <input type="checkbox" id="b-{{ brand.id }}" (change)="onCheckboxChange($event, 'selectedBrands', brand.id)">
+                      <label for="b-{{ brand.id }}" class="me-3">{{ brand.name }}</label>
+                      <div class="form-group" *ngIf="brand?.models && brand?.models.length>1">
+                        <div class="checkbox-check" *ngFor="let model of brand.models">
+                          <input type="checkbox" id="m-{{ model.id }}" (change)="onCheckboxChange($event, 'selectedModels', model.id)">
+                          <label for="m-{{ model.id }}" class="me-3">{{ model.name }}</label>
+                        </div>
+                      </div>
+                    </ng-template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ng-container *ngIf="filterData?.filter_attributes">
+            <div class="accordion-item" *ngFor="let attribute of filterData.filter_attributes">
+              <h2 class="accordion-header" id="{{ attribute.name }}-heading">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" attr.data-bs-target="#{{ attribute.name }}-collapse" aria-expanded="false" attr.aria-controls="{{ attribute.name }}-collapse">
+                  {{ attribute.name }}
+                </button>
+              </h2>
+              <div id="{{ attribute.name }}-collapse" class="accordion-collapse collapse" attr.aria-labelledby="{{ attribute.name }}-heading">
+                <div class="accordion-body">
+                  <div class="form-group" *ngIf="attribute?.values">
+                    <div class="checkbox-check" *ngFor="let val of attribute.values">
+                      <input type="checkbox" id="a-{{ val.attribute_value_id }}" (change)="onCheckboxChange($event, 'selectedAttributes', val.attribute_value_id)">
+                      <label for="a-{{ val.attribute_value_id }}" class="me-3 text-transform-capitalize">{{ val.title }}</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+		  </div>
+		  <div class="modal-footer modal-footer-uniform">
+			<button type="button" class="btn btn-danger th-btn" (click)="clearFilter()">Clear All</button>
+			<button type="button" class="btn btn-primary th-btn float-end" (click)="applyFilter()">Apply</button>
+		  </div>
+		</div>
+	  </div>
+	</div>
+</ng-container>

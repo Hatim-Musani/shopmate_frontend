@@ -1,0 +1,313 @@
+<div class="th-cart-wrapper space-top space-extra-bottom order-details-section pt-5" *ngIf="orderData != undefined">
+  <div class="container">
+    <div class="row menu-box">
+      <div class="col-lg-8">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="cards">
+              <div class="order-data">
+                <div class="product-image">
+                  <img [src]="orderData.details.media_list[0].media_url" alt="{{ orderData.details.media_list[0].alt_tag }}" />
+                </div>
+                <div class="order-summary">
+                  <h3 class="box-title mb-1">
+                  <a class="cart-productname" [routerLink]="['/product', orderData.details.slug]">{{ orderData.details.name }}</a></h3>
+                  <span class="product-text">{{ orderData.details.brands }} {{ orderData.details.model }}</span>
+                  <span class="product-text">{{ orderData.details.sku_code }}</span>
+                  <span class="product-text mb-1">Quantity:- {{ orderData.details.quantity }} PCS</span>
+                  <label class="box-price"><i class="fa-solid fa-indian-rupee-sign"></i>{{ orderData.details.price }}</label>
+                </div>
+              </div>
+              <hr />
+              <div class="order-action">
+                <a href="{{ orderData.invoice.invoice_url }}" target="_blank" download="" class="th-btn" *ngIf="orderData.invoice != undefined && orderData.invoice.length != 0">Download Invoice</a>
+                <a [routerLink]="['/product', orderData.details.slug]" class="th-btn">Buy it again</a>
+                <button *ngIf="orderData.order_status.status_code !='FLD'" type="click" class="th-btn" (click)="goToReview()">Post Review</button>
+              </div>
+            </div>
+          </div>
+          <ng-template [ngIf]="orderData.other_product != undefined && orderData.other_product.length>0">
+            <div class="col-lg-12 mt-3">
+              <div class="title-area mb-10 text-xl-start text-center">
+                <h2 class="sec-title style2">Other Products In Orders</h2>
+              </div>
+            </div>
+            <div class="col-lg-12" *ngFor="let order of orderData.other_product">
+              <div class="cards">
+                <a class="cart-productname" [routerLink]="['/order/details', order.order_hash]">
+                  <div class="order-data">
+                    <div class="product-image">
+                      <img [src]="order.media_list[0].media_url" alt="{{ order.media_list[0].alt_tag }}" />
+                    </div>
+                    <div class="order-summary">
+                      <h3 class="box-title mb-1">
+                      <a class="cart-productname" [routerLink]="['/order/details', order.order_hash]">{{ order.name }}</a></h3>
+                      <span class="product-text">{{ order.brands }} {{ order.model }}</span>
+                      <span class="product-text">{{ order.sku_code }}</span>
+                      <span class="product-text mb-1">Quantity:- {{ order.quantity }} PCS</span>
+                      <label class="box-price"><i class="fa-solid fa-indian-rupee-sign"></i>{{ order.price }}</label>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="row justify-content-end sticky-cart-total">
+          <div class="col-lg-12">
+            <table class="cart_totals">
+                <thead>
+                  <tr>
+                    <th colspan="2" class="text-center">PRODUCT SUMMARY</th>
+                  </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Order No.</td>
+                        <td data-title="Order No.">
+                            <span class="amount">
+                                <bdi>{{ orderData.order_no }}</bdi>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr *ngIf="orderData.invoice != undefined && orderData.invoice.length != 0">
+                      <td>Invoice No.</td>
+                      <td data-title="Invoice No.">
+                          <span class="amount">
+                              <bdi>{{ orderData.invoice.invoice_no }}</bdi>
+                          </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Order Date</td>
+                      <td data-title="Order Date">
+                          <span class="amount">
+                              <bdi>{{ orderData.order_date }}</bdi>
+                          </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Order Status</td>
+                      <td data-title="Order Status">
+                          <span class="amount">
+                              <bdi><span [ngStyle]="{ 'color': orderData.order_status.status_color_code,'text-transform':'uppercase' }">{{ orderData.order_status.status_name }}</span></bdi>
+                          </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Payment Status</td>
+                      <td data-title="Payment Status">
+                          <span class="amount">
+                              <bdi><span [ngStyle]="{ 'color': orderData.transaction.status_color,'text-transform':'uppercase' }">{{ orderData.transaction.payment_status }}</span></bdi>
+                          </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Sub Total</td>
+                      <td data-title="Sub Total">
+                          <span class="amount">
+                              <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ orderData.sub_total }}</bdi>
+                          </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Tax Amount</td>
+                      <td data-title="Tax Amount">
+                          <span class="amount">
+                              <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ orderData.tax_amount }}</bdi>
+                          </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Discount</td>
+                      <td data-title="Discount">
+                          <span class="amount">
+                              <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ orderData.discount_amount }}</bdi>
+                          </span>
+                      </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="order-total">
+                        <td>Grand Total</td>
+                        <td data-title="Total">
+                            <strong>
+                                <span class="amount">
+                                    <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ orderData.grand_total }}</bdi>
+                                </span>
+                            </strong>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row menu-box">
+      <div class="col-lg-8">
+        <div class="row">
+          <div class="col-lg-12 mt-3">
+            <div class="title-area mb-10 text-xl-start text-center">
+              <h2 class="sec-title style2">Billing / Shipping Details</h2>
+            </div>
+            <div class="address_block">
+              <div class="address_box">
+                <div class="address_text pb-0">
+                  <div class="address-default">
+                      <p class="m-0 font-18"><b>{{ orderData.billing.first_name }} {{ orderData.billing.last_name }}</b></p>
+                  </div>
+                  <p>{{ orderData.billing.address_line1 }}</p>
+                  <p *ngIf="orderData.billing.address_line2 != ''">{{ orderData.billing.address_line2}}</p>
+                  <p *ngIf="orderData.billing.landmark != ''">{{ orderData.billing.landmark}}</p>
+                  <p>{{ orderData.billing.city }} - {{ orderData.billing.postal_code }}</p>
+                  <p>{{ orderData.billing.state.name }} , India</p>
+                  <p><i class="fas fa-phone-alt t-rotate-90 text-secondary"></i> {{ orderData.billing.mobile_no }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-12">
+            <div class="title-area mb-10 mt-30 text-xl-start text-center">
+              <h2 class="sec-title style2">Transaction Details</h2>
+            </div>
+            <table class="cart_totals">
+              <tbody>
+                  <tr>
+                      <td>Payment ID </td>
+                      <td data-title="Payment ID">
+                          <span class="amount">
+                              <bdi>{{ orderData.transaction.payment_id }}</bdi>
+                          </span>
+                      </td>
+                  </tr>
+                  <tr>
+                    <td>Reference Number</td>
+                    <td data-title="Reference Number">
+                        <span class="amount">
+                            <bdi>{{ orderData.transaction.reference_number }}</bdi>
+                        </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Payment Method</td>
+                    <td data-title="Payment Method">
+                        <span class="amount" style="text-transform: uppercase;">
+                            <bdi>{{ orderData.transaction.payment_method }}</bdi>
+                        </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Payment Status</td>
+                    <td data-title="Payment Status">
+                        <span class="amount">
+                            <bdi><span [ngStyle]="{ 'color': orderData.transaction.status_color,'text-transform':'uppercase' }">{{ orderData.transaction.payment_status }}</span></bdi>
+                        </span>
+                    </td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="row justify-content-end sticky-cart-total">
+          <div class="col-lg-12">
+            <table class="cart_totals">
+                <thead>
+                  <tr>
+                    <th colspan="2" class="text-center">ORDER TOTALS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Gross Total</td>
+                        <td data-title="Gross Total">
+                            <span class="amount">
+                                <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ orderData.order_summary.sub_total }}</bdi>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                      <td>Tax Amount</td>
+                      <td data-title="Tax Amount">
+                          <span class="amount">
+                              <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ orderData.order_summary.tax_amount }}</bdi>
+                          </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Discount</td>
+                      <td data-title="Discount">
+                          <span class="amount">
+                              <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ orderData.order_summary.discount_amount }}</bdi>
+                          </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Delivery Charge</td>
+                      <td data-title="Delivery Charge">
+                          <span class="amount">
+                              <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ orderData.order_summary.delivery_charge }}</bdi>
+                          </span>
+                      </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="order-total">
+                        <td>Grand Total</td>
+                        <td data-title="Total">
+                            <strong>
+                                <span class="amount">
+                                    <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ orderData.order_summary.grand_total }}</bdi>
+                                </span>
+                            </strong>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row menu-box" #reviewSection *ngIf="orderData.order_status.status_code!='FLD'">
+      <div class="col-lg-12">
+        <div class="th-comment-form">
+          <div class="form-title"><h3 class="blog-inner-title">Share Your Product Experience</h3>
+          <div class="badge bg-success" *ngIf="orderData.order_review != undefined && orderData.order_review.length != 0">Submitted On {{ orderData.order_review.review_date }}</div>
+          </div>
+          <div class="row">
+            <form [formGroup]="orderReviewForm" (ngSubmit)="submit_review()">
+              <div class="form-group rating-select">
+                <div class="rating-star d-flex align-items-center" [ngClass]="{ 'is-invalid': orderReviewForm.controls.rating.invalid && (orderReviewForm.controls.rating.dirty || orderReviewForm.controls.rating.touched) }">
+                  <label>Your Rating</label>
+                  <star-rating
+                    [rating]="orderReviewForm.controls.rating.value"
+                    [starType]="'svg'"
+                    [hoverEnabled]="true"
+                    [readOnly]="false"
+                    (ratingChange)="onRatingChange($event)">
+                  </star-rating>
+                </div>
+                <div class="invalid-feedback" *ngIf="orderReviewForm.controls.rating.hasError('required')">
+                    Please add rating.
+                </div>
+              </div>
+              <div class="col-12 form-group">
+                <textarea placeholder="Write a Message" class="form-control" formControlName="description" [ngClass]="{ 'is-invalid': orderReviewForm.controls.description.invalid && (orderReviewForm.controls.description.dirty || orderReviewForm.controls.description.touched) }"></textarea>
+                <div class="invalid-feedback"
+                    *ngIf="orderReviewForm.controls.description.hasError('required')">
+                    Please say something about product.
+                </div>
+              </div>
+              <div class="col-12 form-group mb-0"><button class="th-btn" type="submit" [disabled]="isSubmitDisable">Post Review</button></div>
+            </form>
+          </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="profile-menu-box">
+  <div class="cards ">
+    <div class="userinfo">
+      <div class="userimg">
+        <img src="assets/img/user.png" alt="product">
+      </div>
+      <div class="usernames">
+        <p>Hello,</p><h4>{{ UserName }}</h4>
+      </div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="navs">
+      <a [routerLink]="'/profile'" class="th-btn2" [ngClass]="{'active':activeMenu == 'profile'}"> My Profile</a>
+      <a [routerLink]="'/order'" class="th-btn2" [ngClass]="{'active':activeMenu == 'order'}"> My Order</a>
+      <a [routerLink]="'/address'" class="th-btn2" [ngClass]="{'active':activeMenu == 'address'}"> My Address</a>
+      <a [routerLink]="'/wishlist'" class="th-btn2" [ngClass]="{'active':activeMenu == 'wishlist'}"> My Wishlist</a>
+      <a href="javascript:;" data-bs-toggle="modal" data-bs-target="#LogoutModal" class="th-btn2"> Logout</a>
+    </div>
+  </div>
+</div>

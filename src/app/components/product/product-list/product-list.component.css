@@ -1,0 +1,13 @@
+span.producttext {
+  display: block;
+  margin-bottom: 4px;
+  line-height: normal;
+  font-size: 14px;
+}
+.clear-search{
+  background: var(--body-bg);
+  font-size: 12px;
+  padding: 5px;
+  margin-left: 5px;
+  border-radius: 5px;
+}

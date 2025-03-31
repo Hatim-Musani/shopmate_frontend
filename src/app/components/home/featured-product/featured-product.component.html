@@ -1,0 +1,33 @@
+<section class="product-sec space overflow-hidden" id="featuredProduct" *ngIf="featuredProduct != undefined">
+  <div class="container th-container">
+    <div
+      class="row justify-content-lg-between justify-content-center align-items-center"
+    >
+      <div class="col-auto">
+        <div class="title-area mb-10 text-xl-start text-center">
+          <h2 class="sec-title style2">Featured Products</h2>
+        </div>
+      </div>
+      <div class="col-lg-3">
+        <div class="product-btn pb-10 text-end">
+          <a [routerLink]="'/product'" class="line-btn style2">Explore All</a>
+        </div>
+      </div>
+    </div>
+    <div class="line-bottom"></div>
+    <div class="slider-area">
+      <div
+        class="swiper th-slider has-shadow productSlider4"
+        data-slider-options='{"breakpoints":{"0":{"slidesPerView":1},"576":{"slidesPerView":"2"},"768":{"slidesPerView":"2"},"992":{"slidesPerView":"3"},"1400":{"slidesPerView":"5"},"1600":{"slidesPerView":"6"}}}'
+      >
+        <div class="swiper-wrapper">
+          <div class="swiper-slide" *ngFor="let item of featuredProduct">
+            <div class="product-grid style2">
+              <app-product-slide-items [product]="item"></app-product-slide-items>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

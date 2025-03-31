@@ -1,0 +1,94 @@
+<app-page-banner [breadcumbData]="breadcumbData" [pageName]="'Cart'"></app-page-banner>
+<div class="th-cart-wrapper space-top space-extra-bottom pt-5">
+  <div class="container">
+    <div class="row">
+      <ng-template [ngIf]="cartData != undefined && cartData.length >0" [ngIfElse]="empty_cart">
+        <div class="col-lg-8">
+          <table class="cart_table" *ngIf="cartData != undefined">
+              <tbody>
+                <tr class="cart_item" *ngFor="let item of cartData">
+                  <td class="text-start">
+                    <div class="product-details">
+                      <div class="cart-productimage">
+                        <img [src]="item.media_list[0].media_url" alt="{{ item.media_list[0].alt_tag }}" />
+                      </div>
+                      <div class="product-data ms-3">
+                        <h3 class="box-title mb-1">
+                        <a class="cart-productname" [routerLink]="['/product', item.slug]">{{ item.name }}</a></h3>
+                        <span class="product-text">{{ item.brands.name }} {{ item.model.name }}</span>
+                        <span class="product-text">{{ item.sku_code }}</span>
+                        <span class="box-price"><i class="fa-solid fa-indian-rupee-sign"></i>{{ item.price }}</span>
+                      </div>
+                    </div>
+                    <div class="cart-action">
+                      <ng-container *ngIf="item.quantity>0;else outOfStock">
+                        <div class="quantity">
+                          <button type="button" class="quantity-minus qty-btn" (click)="updateCartData(item.sku_id,qty.value,item.quantity,'remove')"><i class="far fa-minus"></i></button>
+                          <input type="number" class="qty-input" value="{{ common.getSkuQtyInCart(item.sku_id) }}" min="1" max="{{ item.quantity }}" #qty (keyup)="updateCartData(item.sku_id,qty.value,item.quantity)"/>
+                          <button type="button" class="quantity-plus qty-btn" (click)="updateCartData(item.sku_id,qty.value,item.quantity,'add')"><i class="far fa-plus"></i></button>
+                        </div>
+                      </ng-container>
+                      <ng-template #outOfStock>
+                        <button type="button" class="th-btn2 text-white bg-danger">OUT OF STOCK</button>
+                      </ng-template>
+                      <div class="remove-cart">
+                        <a href="javascript:;" (click)="removeFromCart(item.sku_id)" class="remove"><i class="fal fa-trash-alt"></i></a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+          </table>
+        </div>
+        <div class="col-lg-4" *ngIf="cartCalculation != undefined">
+          <div class="row justify-content-end sticky-cart-total">
+            <div class="col-lg-12">
+                <h2 class="h4 summary-title">Cart Totals</h2>
+                <table class="cart_totals">
+                    <tbody>
+                        <tr>
+                            <td>Cart Subtotal</td>
+                            <td data-title="Cart Subtotal">
+                                <span class="amount">
+                                    <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ cartCalculation.sub_total }}</bdi>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                          <td>Shipping Charge</td>
+                          <td data-title="Cart Subtotal">
+                              <span class="amount">
+                                  <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ cartCalculation.delivery_charge }}</bdi>
+                              </span>
+                          </td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="order-total">
+                            <td>Grand Total</td>
+                            <td data-title="Total">
+                                <strong>
+                                    <span class="amount">
+                                        <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ cartCalculation.grand_total }}</bdi>
+                                    </span>
+                                </strong>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div class="wc-proceed-to-checkout mb-30">
+                  <button (click)="checkIsValid()" class="th-btn">Proceed to checkout</button>
+                </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+      <ng-template #empty_cart>
+        <div class="col-lg-12 text-center">
+          <h3 class="box-title">Cart is Empty</h3>
+          <a routerLink="/product" class="th-btn">Shop Now</a>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

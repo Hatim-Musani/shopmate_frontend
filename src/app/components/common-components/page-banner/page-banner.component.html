@@ -1,0 +1,17 @@
+<div class="breadcumb-wrapper" data-bg-src="assets/img/bg/breadcumb-bg.jpg">
+  <div class="container">
+      <div class="breadcumb-content">
+          <h1 class="breadcumb-title">{{ pageName }}</h1>
+          <ul class="breadcumb-menu" *ngIf="breadcumbData != undefined">
+              <li *ngFor="let item of breadcumbData">
+                <ng-template [ngIf]="item.route != ''" [ngIfElse]="onlyTitle">
+                  <a routerLink="{{ item.route }}">{{ item.title }}</a>
+                </ng-template>
+                <ng-template #onlyTitle>
+                  {{ item.title }}
+                </ng-template>
+              </li>
+          </ul>
+      </div>
+  </div>
+</div>

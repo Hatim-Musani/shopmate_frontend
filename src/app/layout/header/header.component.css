@@ -1,0 +1,6 @@
+.box-search input{
+  width: 100%;
+  padding-right: 50px;
+  border-radius: 8px 0 0 8px;
+  border: none;
+}

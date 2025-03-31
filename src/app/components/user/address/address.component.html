@@ -1,0 +1,158 @@
+<div class="th-cart-wrapper space-top space-extra-bottom pt-5">
+  <div class="container">
+    <div class="row menu-box">
+      <div class="col-lg-3">
+        <app-profile-sidebar [activeMenu]="'address'"></app-profile-sidebar>
+      </div>
+      <div class="col-lg-9 menu-details">
+        <div class="cards">
+          <div class="address-box-head d-flex align-items-center justify-content-between">
+            <div class="title-area mb-0 text-xl-start text-center">
+              <h2 class="sec-title style2">Manage Address</h2>
+            </div>
+            <button class="th-btn" type="button" (click)="hideShowAddressModal()">Add New</button>
+          </div>
+          <div class="address-list mt-4">
+            <div class="row">
+              <ng-template [ngIf]="addressData != undefined && addressData.length>0" [ngIfElse]="noData">
+                <div class="col-md-6 address_block" *ngFor="let address of addressData">
+                  <div class="address_box">
+                    <div class="address_text">
+                        <div class="address-default">
+                            <p class="m-0 font-18"><b>{{ address.first_name }} {{ address.last_name }}</b></p>
+                            <span *ngIf="address.is_default" class="badge bg-secondary default-badge">Default</span>
+                        </div>
+                        <p>{{ address.address_line1 }}</p>
+                        <p>{{ address.city }} - {{ address.postal_code }}</p>
+                        <p>{{ address.state.name }} , India</p>
+                        <p><i class="fas fa-phone-alt t-rotate-90 text-secondary"></i> {{ address.mobile_no }}</p>
+                    </div>
+                    <div class="address_action">
+                        <button type="button" class="text-success" (click)="editAddress(address.id)">Edit</button>
+                        <a class="text-secondary">|</a>
+                        <button type="button" class="text-danger" (click)="removeAddress(address.id)">Remove</button>
+                        <ng-template [ngIf]="!address.is_default">
+                          <a class="text-secondary">|</a>
+                          <button (click)="setAsDefaultAddress(address.id)" class="text-primary">Set as Default</button>
+                        </ng-template>
+                    </div>
+                </div>
+                </div>
+              </ng-template>
+              <ng-template #noData>
+                <div class="col-md-12">
+                  <div class="empty-cart">
+                      <div class="title mb-3">
+                          <h5 class="m-0">Your address book is empty.</h5>
+                      </div>
+                      <div class="desc mb-3">
+                          <p class="m-0">Looks like you haven't added anything to your address book yet. Let's get adding.</p>
+                      </div>
+                  </div>
+                </div>
+            </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="AddressModal" tabindex="-1"
+  aria-labelledby="AddressModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="row gx-0">
+          <div class="col-lg-12">
+            <form class="login-form" [formGroup]="AddEditForm" (ngSubmit)="submit_form()">
+              <div class="title-block">
+                <h3 class="form-title">{{ title }}</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-xmark"></i></button>
+              </div>
+              <div class="row">
+                <div class="form-group mb-3 col-md-6">
+                  <label class="form-label" for="first_name">First Name</label>
+                  <input type="text" class="form-control" id="first_name" placeholder="Enter here" formControlName="first_name" [ngClass]="{ 'is-invalid': AddEditForm.controls.first_name.invalid && (AddEditForm.controls.first_name.dirty || AddEditForm.controls.first_name.touched) }" />
+                  <div class="invalid-feedback"
+                      *ngIf="AddEditForm.controls.first_name.hasError('required')">
+                      First name required.
+                  </div>
+                </div>
+                <div class="form-group mb-3 col-md-6">
+                  <label class="form-label" for="last_name">Last Name</label>
+                  <input type="text" class="form-control" id="last_name" placeholder="Enter here" formControlName="last_name" [ngClass]="{ 'is-invalid': AddEditForm.controls.last_name.invalid && (AddEditForm.controls.last_name.dirty || AddEditForm.controls.last_name.touched) }" />
+                  <div class="invalid-feedback"
+                      *ngIf="AddEditForm.controls.last_name.hasError('required')">
+                      Last name required.
+                  </div>
+                </div>
+                <div class="form-group mb-3 col-md-12">
+                  <label class="form-label" for="address_line1">Address Line 1</label>
+                  <input type="text" class="form-control" id="address_line1" placeholder="Enter here" formControlName="address_line1" [ngClass]="{ 'is-invalid': AddEditForm.controls.address_line1.invalid && (AddEditForm.controls.address_line1.dirty || AddEditForm.controls.address_line1.touched) }" />
+                  <div class="invalid-feedback"
+                      *ngIf="AddEditForm.controls.address_line1.hasError('required')">
+                      Address required.
+                  </div>
+                </div>
+                <div class="form-group mb-3 col-md-12">
+                  <label class="form-label" for="address_line2">Address Line 2</label>
+                  <input type="text" class="form-control" id="address_line2" placeholder="Enter here" formControlName="address_line2" />
+                </div>
+                <div class="form-group mb-3 col-md-12">
+                  <label class="form-label" for="landmark">Landmark</label>
+                  <input type="text" class="form-control" id="landmark" placeholder="Enter here" formControlName="landmark" />
+                </div>
+                <div class="form-group mb-3 col-md-6">
+                  <label class="form-label" for="mobile_no">Mobile Number</label>
+                  <input type="number" class="form-control" id="mobile_no" placeholder="Enter here" formControlName="mobile_no" [ngClass]="{ 'is-invalid': AddEditForm.controls.mobile_no.invalid && (AddEditForm.controls.mobile_no.dirty || AddEditForm.controls.mobile_no.touched) }" />
+                  <div class="invalid-feedback" *ngIf="AddEditForm.controls.mobile_no.hasError('required')">Mobile number required.
+                  </div>
+                  <div class="invalid-feedback" *ngIf="AddEditForm.controls.mobile_no.hasError('pattern')">Please enter valid mobile number.</div>
+                </div>
+                <div class="form-group mb-3 col-md-6">
+                  <label class="form-label" for="postal_code">Postal Code</label>
+                  <input type="number" class="form-control" id="postal_code" placeholder="Enter here" formControlName="postal_code" [ngClass]="{ 'is-invalid': AddEditForm.controls.postal_code.invalid && (AddEditForm.controls.postal_code.dirty || AddEditForm.controls.postal_code.touched) }" (keyup)="get_city_list()"/>
+                  <div class="invalid-feedback"
+                      *ngIf="AddEditForm.controls.postal_code.hasError('required')">
+                      Postal Code required.
+                  </div>
+                  <div class="invalid-feedback"
+                      *ngIf="AddEditForm.controls.postal_code.hasError('pattern')">
+                      Enter valid postal code.
+                  </div>
+                </div>
+                <div class="form-group mb-3 col-md-6">
+                  <label class="form-label" for="city">City/District/Town</label>
+                  <select id="city" class="form-control" formControlName="city" [ngClass]="{ 'is-invalid': AddEditForm.controls.city.invalid && (AddEditForm.controls.city.dirty || AddEditForm.controls.city.touched) }">
+                    <ng-container *ngIf="cityList != undefined">
+                      <option *ngFor="let city of cityList;index as i;" value="{{ city.pincode_id }}" [selected]="i==0" >{{ city.city_name }}</option>
+                    </ng-container>
+                  </select>
+                  <div class="invalid-feedback"
+                      *ngIf="AddEditForm.controls.city.hasError('required')">
+                      City/District/Town required.
+                  </div>
+                </div>
+                <div class="form-group mb-3 col-md-6">
+                  <label class="form-label" for="state">State</label>
+                  <input type="text" class="form-control" id="state" placeholder="Enter here" formControlName="state_name" readonly />
+                </div>
+                <div class="form-group mb-3 col-md-12">
+                  <div class="th-size">
+                    <input type="checkbox" id="is_default" [value]="AddEditForm.controls.is_default.value" formControlName="is_default">
+                    <label for="is_default">Set as default address</label>
+                  </div>
+                </div>
+                <div class="form-btn mb-12 col-12 d-flex aligns-item-center justify-content-center">
+                  <button class="th-btn" type="submit" [disabled]="isSubmitDisable">SUBMIT</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

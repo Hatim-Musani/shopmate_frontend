@@ -1,0 +1,38 @@
+<section class="categorySlide-area position-relative overflow-hidden" *ngIf="commonData && commonData.category_list">
+  <div class="container th-container">
+    <div class="slider-area">
+      <div
+        class="swiper th-slider has-shadow categorySlide"
+        data-slider-options='{"breakpoints":{"0":{"slidesPerView":2},"576":{"slidesPerView":"2"},"768":{"slidesPerView":"3"},"992":{"slidesPerView":"5"},"1400":{"slidesPerView":"9"}}}'
+      >
+        <div class="swiper-wrapper">
+          <div class="swiper-slide" *ngFor="let cat of commonData.category_list">
+            <div class="categories-item">
+              <div class="box-img mega-hover">
+                <img
+                  [src]="cat.image_url"
+                  alt="categories-item"
+                />
+              </div>
+              <h3 class="box-title">
+                <a [routerLink]="['/product/category', cat.slug]">{{ cat.name }}</a>
+              </h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button
+        data-slider-prev=".categorySlide"
+        class="slider-arrow slider-prev"
+      >
+        <i class="fa-solid fa-angle-left"></i>
+      </button>
+      <button
+        data-slider-next=".categorySlide"
+        class="slider-arrow slider-next"
+      >
+        <i class="fa-solid fa-angle-right"></i>
+      </button>
+    </div>
+  </div>
+</section>

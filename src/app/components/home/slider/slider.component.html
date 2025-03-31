@@ -1,0 +1,58 @@
+<ng-template [ngIf]="sliderData">
+<div
+  class="th-hero-wrapper hero-2 slider-area"
+  id="hero"
+  data-bg-src="assets/img/hero/hero_bg_2.png"
+>
+  <div
+    class="swiper th-slider"
+    id="heroSlide2"
+    data-slider-options='{"effect":"fade","autoHeight":true}'
+  >
+    <div class="swiper-wrapper">
+      <div class="swiper-slide" *ngFor="let slide of sliderData">
+        <div class="hero-inner">
+          <div class="container th-container">
+            <div class="row align-items-center">
+              <div class="col-lg-6">
+                <div class="hero-style2">
+                  <span
+                    class="sub-title"
+                    data-ani="slideinup"
+                    data-ani-delay="0.2s"
+                    >{{ slide.banner_text1 }}</span
+                  >
+                  <h1
+                    class="hero-title"
+                    data-ani="slideinup"
+                    data-ani-delay="0.4s"
+                  >{{ slide.banner_text2 }}</h1>
+                  <div
+                    class="btn-group"
+                    data-ani="slideinup"
+                    data-ani-delay="0.7s"
+                  >
+                    <a *ngIf="slide.redirect_link" [routerLink]="slide.redirect_link" class="th-btn btn-white style3"
+                      >START BUYING</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div
+                  class="hero-img"
+                  data-ani="slideinrighthero"
+                  data-ani-delay="0.8s"
+                >
+                  <img [src]="slide.image_url" alt="{{ slide.alt_tag }}" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-pagination"></div>
+  </div>
+</div>
+</ng-template>

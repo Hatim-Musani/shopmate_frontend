@@ -1,0 +1,226 @@
+<app-page-banner [breadcumbData]="breadcumbData" [pageName]="'Checkout'"></app-page-banner>
+<div class="th-cart-wrapper space-top space-extra-bottom checkout-section">
+  <div class="container">
+    <div class="row">
+      <ng-template [ngIf]="cartData != undefined && cartData.length >0" [ngIfElse]="empty_cart">
+        <div class="col-lg-8">
+          <div class="accordion" id="checkoutPanel">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="address-heading">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#address-collapse" aria-expanded="true" aria-controls="address-collapse">
+                  Select Address
+                </button>
+              </h2>
+              <div id="address-collapse" class="accordion-collapse collapse show" aria-labelledby="address-heading">
+                <div class="accordion-body">
+                  <div class="row">
+                    <div class="col-md-12">
+                      <ng-template [ngIf]="addressData != undefined && addressData.length>0" [ngIfElse]="noAddress">
+                          <ng-template [ngIf]="billingAddress != undefined" [ngIfElse]="noBillingAddress">
+                              <div class="address_box">
+                                  <div class="address_text pb-0">
+                                      <div class="address-default">
+                                          <p class="m-0 font-18"><b>{{billingAddress.first_name}} {{billingAddress.last_name}}</b></p>
+                                          <button (click)="select_address()" class="th-btn" type="button">Change</button>
+                                      </div>
+                                      <p>{{billingAddress.address_line1}}</p>
+                                      <p *ngIf="billingAddress.address_line2 != ''">{{billingAddress.address_line2}}</p>
+                                      <p *ngIf="billingAddress.landmark != ''">{{billingAddress.landmark}}</p>
+                                      <p>{{billingAddress.city}} - {{billingAddress.postal_code}}</p>
+                                      <p>{{billingAddress.state.name}}, India</p>
+                                      <p><i class="fas fa-phone-alt t-rotate-90 text-secondary"></i> {{ billingAddress.mobile_no }}</p>
+                                  </div>
+                              </div>
+                          </ng-template>
+                          <ng-template #noBillingAddress>
+                              <button (click)="select_address()" class="th-btn" type="button">Click here for select</button>
+                          </ng-template>
+                      </ng-template>
+                      <ng-template #noAddress>
+                          <p>No Address Found. Please add address.</p>
+                          <a routerLink="/address" class="th-btn">Add Address </a>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="product-heading">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#product-collapse" aria-expanded="false" aria-controls="product-collapse">
+                  Product Summary
+                </button>
+              </h2>
+              <div id="product-collapse" class="accordion-collapse collapse show" aria-labelledby="product-heading">
+                <div class="accordion-body">
+                  <table class="cart_table checkout" *ngIf="cartData != undefined">
+                    <tbody>
+                      <tr class="cart_item" *ngFor="let item of cartData">
+                        <td class="text-start">
+                          <div class="product-details">
+                            <div class="cart-productimage">
+                              <img [src]="item.media_list[0].media_url" alt="{{ item.media_list[0].alt_tag }}" />
+                            </div>
+                            <div class="product-data ms-3">
+                              <h3 class="box-title mb-1">
+                              <a class="cart-productname" [routerLink]="['/product', item.slug]">{{ item.name }}</a></h3>
+                              <span class="product-text">{{ item.brands.name }} {{ item.model.name }}</span>
+                              <span class="product-text">{{ item.sku_code }}</span>
+                              <span class="product-text">Quantity:- {{ item.cart_quantity }} PCS</span>
+                              <span class="box-price"><i class="fa-solid fa-indian-rupee-sign"></i>{{ item.price }}</span>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4" *ngIf="checkoutCalculation != undefined">
+          <div class="row justify-content-end sticky-cart-total">
+            <div class="col-lg-12">
+                <h2 class="h4 summary-title">Order Summary</h2>
+                <table class="cart_totals">
+                    <tbody>
+                        <tr>
+                            <td>Subtotal</td>
+                            <td data-title="Subtotal">
+                                <span class="amount">
+                                    <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ checkoutCalculation.sub_total }}</bdi>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                          <td>Discount <i class="fa-solid fa-tag" *ngIf="checkoutCalculation.discount_data != undefined && checkoutCalculation.discount_data.code != undefined" ></i></td>
+                          <td data-title="Discount">
+                              <span class="amount">
+                                  <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ checkoutCalculation.discount }}</bdi>
+                              </span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Shipping Charge</td>
+                          <td data-title="Shipping Charge">
+                              <span class="amount">
+                                  <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ checkoutCalculation.delivery_charge }}</bdi>
+                              </span>
+                          </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="order-total">
+                            <td>Grand Total</td>
+                            <td data-title="Total">
+                                <strong>
+                                    <span class="amount">
+                                        <bdi><span><i class="fa-solid fa-indian-rupee-sign"></i></span>{{ checkoutCalculation.grand_total }}</bdi>
+                                    </span>
+                                </strong>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div class="">
+                  <div class="th-cart-coupon">
+                    <div class="text-input">
+                      <input type="search" class="form-control" [(ngModel)]="couponCode" placeholder="Coupon Code..." (search)="onSearchClear()" />
+                      <a href="javascript:;" data-bs-toggle="modal" data-bs-target="#discountCouponModal" class="view_coupon">View Coupons</a>
+                    </div>
+                    <button type="submit" class="th-btn" (click)="apply_coupon()">Apply</button></div>
+                </div>
+                <hr />
+                <div class="wc-proceed-to-checkout mb-30">
+                  <button class="th-btn" (click)="paymentInit()" [disabled]="isSubmitDisable">Pay Now</button>
+                </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+      <ng-template #empty_cart>
+        <div class="col-lg-12 text-center">
+          <h3 class="box-title">Cart is Empty</h3>
+          <a routerLink="/product" class="th-btn">Shop Now</a>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="AddressModal" tabindex="-1"
+  aria-labelledby="AddressModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="row gx-0">
+          <div class="col-lg-12">
+            <div class="title-block">
+              <h3 class="form-title">Delivery Address</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-xmark"></i></button>
+            </div>
+            <div class="row">
+              <ng-container *ngIf="addressData != undefined && addressData.length>0">
+                <div class="col-lg-6 col-md-12 address-selection" *ngFor="let address of addressData">
+                    <div class="selection-wrapper">
+                        <label for="addressCheckbox{{address.id}}" class="selected-label">
+                            <input type="radio" name="addressCheckbox" id="addressCheckbox{{address.id}}" (change)="submit_address('radio',address.id)">
+                            <span class="icon"></span>
+                            <div class="selected-content">
+                                <div class="address-default">
+                                    <p class="m-0 font-18"><b>{{address.first_name}} {{address.last_name}}</b></p>
+                                </div>
+                                <p>{{address.address_line1}}</p>
+                                <p *ngIf="address.address_line2 != ''">{{address.address_line2}}</p>
+                                <p *ngIf="address.landmark != ''">{{address.landmark}}</p>
+                                <p>{{address.city}} - {{address.postal_code}}</p>
+                                <p>{{address.state.name}}, India</p>
+                                <p><i class="fas fa-phone-alt t-rotate-90 text-secondary"></i> {{ address.mobile_no }}</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+              </ng-container>
+              <div class="form-btn mb-12 col-12 d-flex aligns-item-center justify-content-center">
+                <button class="th-btn" type="submit" (click)="submit_address('submit')">SAVE</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="discountCouponModal" tabindex="-1"
+  aria-labelledby="discountCouponModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="row gx-0">
+          <div class="col-lg-12">
+            <div class="title-block">
+              <h3 class="form-title">Grab Your Deal: Limited-Time Coupon Codes!</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-regular fa-xmark"></i></button>
+            </div>
+            <div class="coupon-list" *ngIf="couponsList != undefined">
+              <div class="coupon-data-section" *ngFor="let coupon of couponsList">
+                <div class="coupon-data">
+                    <h3 class="coupon-title">{{ coupon.title }}</h3>
+                    <div class="coupon-code">
+                        <a href="javascript:;" (click)="copy_coupon_code(coupon.code)" title="copy code">{{ coupon.code }} <span><i class="far fa-copy"></i></span></a>
+                    </div>
+                    <div class="coupon-desc" [innerHTML]="coupon.description"></div>
+                </div>
+                <div class="coupon-apply-button">
+                    <button type="button" class="button th-btn" (click)="select_coupon(coupon.code)">Apply Now</button>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

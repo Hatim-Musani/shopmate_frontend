@@ -1,0 +1,122 @@
+<div class="modal fade" id="loginModal" tabindex="-1"
+  aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <!-- <div class="modal-header">
+        <h5 class="modal-title" id="loginModalLabel">Login / Register</h5>
+      </div> -->
+      <div class="modal-body">
+        <div class="row gx-0">
+          <div class="col-lg-6">
+              <div class="account-image"><img src="assets/img/normal/account-image.jpg" alt="" /></div>
+          </div>
+          <div class="col-lg-6">
+            <div class="login-form-content">
+                <ng-template [ngIf]="isOtpSend" [ngIfElse]="enterMobileNo">
+                  <form class="login-form" [formGroup]="VerifyOtpForm" (ngSubmit)="verify_otp()">
+                    <h3 class="form-title">ENTER VERIFICATION CODE</h3>
+                    <div class="row">
+                      <div class="form-group col-12" *ngIf="isOtpSend">
+                        <label class="form-label mb-3 text-center">We have send the verification code to {{ VerifyOtpForm.controls.mobile_no.value }} <button class="change_no" type="button" (click)="change_mobileno()">Change</button></label>
+                        <ng-otp-input
+                          (onInputChange)="onOtpValueChange($event)"
+                          [config]="{ length: otpLength }" class="otp_input" [ngClass]="{ 'is-invalid': VerifyOtpForm.controls.otp.invalid && (VerifyOtpForm.controls.otp.dirty || VerifyOtpForm.controls.otp.touched) }">
+                        </ng-otp-input>
+                        <div class="invalid-feedback" *ngIf="VerifyOtpForm.controls.otp.hasError('required')">
+                          Verification Code required.
+                        </div>
+                        <div class="invalid-feedback" *ngIf="VerifyOtpForm.controls.otp.hasError('minlength')">
+                            Verification code length must be {{otpLength}}.
+                        </div>
+                        <label class="form-label mt-3 text-center">Don't received the OTP? <button class="change_no" type="button" (click)="send_otp()">Resend OTP</button></label>
+                      </div>
+                      <div class="form-btn mb-12 col-12">
+                        <button class="th-btn btn-fw" type="submit" [disabled]="isSubmitDisable">VERIFY OTP</button>
+                      </div>
+                    </div>
+                  </form>
+                </ng-template>
+                <ng-template #enterMobileNo>
+                  <form class="login-form" [formGroup]="SendOtpForm" (ngSubmit)="send_otp()">
+                    <h3 class="form-title">LOGIN / REGISTER</h3>
+                    <div class="row">
+                      <div class="form-group col-12">
+                        <label class="form-label" for="mobile_no">Mobile Number <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="mobile_no" placeholder="Enter here" formControlName="mobile_no"
+                        [ngClass]="{ 'is-invalid': SendOtpForm.controls.mobile_no.invalid && (SendOtpForm.controls.mobile_no.dirty || SendOtpForm.controls.mobile_no.touched) }">
+                        <div class="invalid-feedback" *ngIf="SendOtpForm.controls.mobile_no.hasError('required')">
+                          Mobile number is required.
+                        </div>
+                        <div class="invalid-feedback" *ngIf="SendOtpForm.controls.mobile_no.hasError('pattern')">
+                          Please enter valid mobile number.
+                        </div>
+                      </div>
+                      <div class="form-btn mb-12 col-12">
+                        <button class="th-btn btn-fw" type="submit" [disabled]="isSubmitDisable">REQUEST OTP</button>
+                      </div>
+                    </div>
+                  </form>
+                </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="basicDetailsModal" tabindex="-1"
+  aria-labelledby="basicDetailsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="row gx-0">
+          <div class="col-lg-12">
+            <div class="login-form-content">
+              <form class="login-form" [formGroup]="ProfileForm" (ngSubmit)="save_profile()">
+                <h3 class="form-title">Congratulations, Your Account Created!</h3>
+                <p class="text-center">Enter basic details for complete your profile.</p>
+                <div class="row">
+                  <div class="form-group col-md-6">
+                    <label class="form-label" for="first_name">First Name</label>
+                    <input type="text" class="form-control" id="first_name" placeholder="Enter here" formControlName="first_name">
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label class="form-label" for="last_name">Last Name</label>
+                    <input type="text" class="form-control" id="last_name" placeholder="Enter here" formControlName="last_name">
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter here" formControlName="email">
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label class="form-label" for="dob">Date of Birth</label>
+                    <input type="date" class="form-control" id="dob" placeholder="Enter here" formControlName="dob">
+                  </div>
+                  <div class="form-group col-md-12">
+                    <label class="form-label" for="gender">Gender</label>
+                    <div class="radio-check d-inline">
+                      <input type="radio" id="male" value="male" formControlName="gender">
+                      <label for="male" class="me-3">Male</label>
+                    </div>
+                    <div class="radio-check d-inline">
+                      <input type="radio" id="female" value="female" formControlName="gender">
+                      <label for="female" class="me-3">Female</label>
+                    </div>
+                    <div class="radio-check d-inline">
+                      <input type="radio" id="other" value="other" formControlName="gender">
+                      <label for="other">Other</label>
+                    </div>
+                  </div>
+                  <div class="form-btn mb-12 col-12 d-flex aligns-item-center justify-content-center">
+                    <button class="th-btn" type="submit" [disabled]="isSubmitDisable">SUBMIT</button>
+                    <button class="th-btn ms-2" type="button" data-bs-dismiss="modal">SKIP>></button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="product-action">
+  <ng-template [ngIf]="product.is_wishlist" [ngIfElse]="addToWishlist">
+    <a [routerLink]="['/wishlist']" >
+      <span class="action-text">Go To Wishlist</span><span class="icon"><i class="fa-regular fa-heart"></i></span>
+    </a>
+  </ng-template>
+  <ng-template #addToWishlist>
+    <a href="javascript:;" (click)="add_to_wishlist(product.sku_id)">
+      <span class="action-text">Add To Wishlist</span><span class="icon"><i class="fa-regular fa-heart"></i></span>
+    </a>
+  </ng-template>
+  <ng-template [ngIf]="common.checkSkuInCart(product.sku_id)" [ngIfElse]="addToCart">
+    <a [routerLink]="['/cart']" >
+      <span class="action-text">Go To cart</span><span class="icon"><i class="fa-light fa-cart-shopping"></i></span>
+    </a>
+  </ng-template>
+  <ng-template #addToCart>
+    <a href="javascript:;" (click)="common.beforeAddToCart(product.sku_id,1,product.quantity)">
+      <span class="action-text">Add To cart</span><span class="icon"><i class="fa-light fa-bag-shopping"></i></span>
+    </a>
+  </ng-template>
+</div>

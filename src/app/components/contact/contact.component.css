@@ -1,0 +1,8 @@
+.contact-info_icon {
+  color: var(--theme-color);
+  line-height: 80px;
+}
+
+.contact-info_icon:hover{
+color: var(--white-color);
+}

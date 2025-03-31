@@ -1,0 +1,228 @@
+<ng-container *ngIf="productData != undefined">
+  <app-page-banner [breadcumbData]="breadcumbData" [pageName]="productData.records.name"></app-page-banner>
+  <section class="product-details space-top space-extra-bottom" #productSection>
+    <div class="container">
+        <div class="row gx-60">
+            <!-- <div class="col-xl-6">
+                <div class="product-big-img">
+                    <div class="img"><img [src]="productData.records.media_list[0].media_url" alt="Product Image" /></div>
+                </div>
+            </div> -->
+            <div class="col-xl-6">
+              <div class="vehicle-detail-banner banner-content clearfix">
+                  <div class="banner-slider">
+                      <div class="slider slider-for">
+                          <div class="slider-banner-image" *ngFor="let img of productData.records.media_list">
+                            <ng-template [ngIf]="img.media_type == 'image'">
+                              <a href="{{ img.media_url }}" data-fancybox="gallery">
+                                <div class="zoom-image-hover">
+                                  <img [src]="img.media_url" alt="{{ img.alt_tag }}" class="product-image">
+                                </div>
+                              </a>
+                            </ng-template>
+                            <ng-template [ngIf]="img.media_type == 'video'">
+                              <a href="{{ img.video_url }}" data-fancybox="gallery">
+                                <div class="zoom-image-hover">
+                                  <img [src]="img.media_url" alt="{{ img.alt_tag }}" class="product-image">
+                                  <div class="video_overlay">
+                                    <i class="fa-solid fa-play"></i>
+                                  </div>
+                                </div>
+                              </a>
+                            </ng-template>
+                          </div>
+                      </div>
+                      <ng-container *ngIf="productData.records.media_list.length>1">
+                        <div class="slider slider-nav thumb-image">
+                            <div class="thumbnail-image" *ngFor="let img of productData.records.media_list">
+                                <div class="thumbImg">
+                                    <img [src]="img.media_url" alt="{{ img.alt_tag }}">
+                                    <ng-template [ngIf]="img.media_type == 'video'">
+                                      <div class="video_icon">
+                                        <i class="fa-solid fa-play"></i>
+                                      </div>
+                                    </ng-template>
+                                </div>
+                            </div>
+                        </div>
+                      </ng-container>
+                  </div>
+              </div>
+            </div>
+            <div class="col-xl-6 align-self-center">
+                <div class="product-about">
+                    <div class="product-rating">
+                      <app-product-rating [review]="productData.records.order_review?.meta ?? { average: 0, total: 0 }"></app-product-rating>
+                    </div>
+                    <h2 class="product-title">{{ productData.records.name }}</h2>
+
+                    <p class="price"><i class="fa-solid fa-indian-rupee-sign"></i>{{ productData.records.price }}</p>
+                    <div class="text" [innerHTML]="productData.records.short_description">
+                    </div>
+                    <div class="change-model mb-10" *ngIf="productData.filter_brand != undefined && productData.filter_brand.length > 0">
+                      <h4 class="beige-title">Change Model:</h4>
+                      <select name="model" id="product_model">
+                        <optgroup *ngFor="let brand of productData.filter_brand" label="{{ brand.name }}">
+                          <option [value]="model.model_id" [selected]="model.isSelected" *ngFor="let model of brand.models">{{ brand.name }} {{ model.name }}</option>
+                        </optgroup>
+                      </select>
+                    </div>
+                    <ng-template [ngIf]="productData.filter_attributes != undefined && productData.filter_attributes.length > 0">
+                      <div class="custom-filter" *ngFor="let menu of productData.filter_attributes">
+                        <div class="size mb-10 align-items-center">
+                          <h4 class="title">{{ menu.name }}:</h4>
+                          <div class="filter d-flex">
+                            <label class="filter-option" *ngFor="let val of menu.values">
+                              <input type="radio" [name]="menu.name" [value]="val.attribute_value_id" [checked]="val.isSelected" (change)="attribute_filter(val.attribute_id,val.attribute_value_id)" />
+                              <span>{{ val.title }}</span>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    </ng-template>
+                    <div class="actions">
+                          <div class="quantity">
+                              <input type="number" class="qty-input" step="1" min="1" max="{{ productData.records.quantity }}" name="quantity" value="{{ common.getSkuQtyInCart(productData.records.sku_id) }}" title="Qty" #cartQty/> <button class="quantity-plus qty-btn"><i class="far fa-chevron-up"></i></button>
+                              <button class="quantity-minus qty-btn"><i class="far fa-chevron-down"></i></button>
+                          </div>
+                        <ng-container *ngIf="productData.records.quantity>0; else outOfStock">
+                          <ng-template [ngIf]="common.checkSkuInCart(productData.records.sku_id)" [ngIfElse]="addToCart">
+                            <a class="th-btn" [routerLink]="'/cart'">Go to Cart</a>
+                          </ng-template>
+                          <ng-template #addToCart>
+                            <button class="th-btn" (click)="common.beforeAddToCart(productData.records.sku_id,cartQty.value,productData.records.quantity)">Add to Cart</button>
+                          </ng-template>
+                        </ng-container>
+                        <ng-template #outOfStock>
+                          <a href="javascript:;" class="th-btn bg-danger">OUT OF STOCK</a>
+                        </ng-template>
+                        <ng-template [ngIf]="productData.records.is_wishlist" [ngIfElse]="addToWishlist">
+                          <a href="javascript:;" (click)="remove_from_wishlist(productData.records.sku_id)" class="icon-btn active" ><i class="far fa-heart"></i></a>
+                        </ng-template>
+                        <ng-template #addToWishlist>
+                          <a href="javascript:;" (click)="add_to_wishlist(productData.records.sku_id)" class="icon-btn" [ngClass]="{'active':productData.records.is_wishlist}"><i class="far fa-heart"></i></a>
+                        </ng-template>
+                    </div>
+                    <div class="checklist">
+                        <ul>
+                            <li><i class="fa-regular fa-ship fa-fw"></i>Estimate delivery times: 4-6 days (India).</li>
+                            <li><i class="fa-solid fa-rotate-left"></i>Return within 7 days of purchase.</li>
+                        </ul>
+                    </div>
+                    <div class="product_meta">
+                        <span class="sku_wrapper">SKU: <span class="sku">{{ productData.records.sku_code }}</span></span>
+                        <ng-template [ngIf]="productData.records.categories.length >0">
+                          <span class="posted_in">Categories:
+                            <a [routerLink]="['/product/category', category.slug]" *ngFor="let category of productData.records.categories">{{ category.name }}</a>
+                          </span>
+                        </ng-template>
+                        <span>
+                            Availability: <a href="javascript:;" *ngIf="productData.records.quantity>0">{{ productData.records.quantity }} <span class="stock">In Stock</span></a>
+                            <a href="javascript:;" *ngIf="productData.records.quantity==0"><span class="text-danger">Out Of Stock</span></a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ul class="nav product-tab-style1" id="productTab" role="tablist">
+            <li class="nav-item" role="presentation"><a class="nav-link th-btn active" id="description-tab" data-bs-toggle="tab" href="#description" role="tab" aria-controls="description" aria-selected="false">Description</a></li>
+            <li class="nav-item" role="presentation"><a class="nav-link th-btn" id="additional-tab" data-bs-toggle="tab" href="#additional" role="tab" aria-controls="additional" aria-selected="false">Additional Information</a></li>
+            <li class="nav-item" role="presentation" *ngIf="productData.records.order_review != undefined && productData.records.order_review.length!=0"><a class="nav-link th-btn" id="reviews-tab" data-bs-toggle="tab" href="#reviews" role="tab" aria-controls="reviews" aria-selected="true">Review ({{ productData.records.order_review.meta.total }})</a></li>
+        </ul>
+        <div class="tab-content" id="productTabContent">
+            <div class="tab-pane fade show active" id="description" role="tabpanel" aria-labelledby="description-tab">
+                <h3 class="box-title">Description</h3>
+                <div [innerHTML]="productData.records.description"></div>
+            </div>
+            <div class="tab-pane fade" id="additional" role="tabpanel" aria-labelledby="additional-tab">
+                <h3 class="box-title">Additional</h3>
+                <div [innerHTML]="productData.records.product_details"></div>
+            </div>
+            <div class="tab-pane fade" id="reviews" role="tabpanel" aria-labelledby="reviews-tab" *ngIf="productData.records.order_review != undefined && productData.records.order_review.length!=0">
+                <div class="woocommerce-Reviews" *ngIf="productData.records.order_review.list.length>0">
+                    <div class="th-comments-wrap">
+                        <ul class="comment-list">
+                            <li class="review th-comment-item" *ngFor="let review of productData.records.order_review.list">
+                                <div class="th-post-comment">
+                                    <div class="comment-avater"><img [src]="review.image_url" alt="{{ review.customer_name }}"/></div>
+                                    <div class="comment-content">
+                                        <h4 class="name">{{ review.customer_name }}</h4>
+                                        <div class="comment-rating">
+                                          <star-rating
+                                            [rating]="review.rating"
+                                            [starType]="'svg'"
+                                            [hoverEnabled]="false"
+                                            [readOnly]="true">
+                                          </star-rating>
+                                        </div>
+                                        <span class="commented-on"><i class="far fa-clock"></i>Reviewed in India on {{ review.original_date }}</span>
+                                        <p class="text">
+                                            {{ review.description }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ng-template [ngIf]="productData.related_product != undefined && productData.related_product.length>0">
+          <div class="space-extra-top mb-30">
+              <div class="row justify-content-between align-items-center">
+                  <div class="col-md-auto"><h2 class="sec-title text-center">Related Products</h2></div>
+                  <div class="col-md d-none d-sm-block"><hr class="title-line" /></div>
+                  <div class="col-md-auto d-none d-md-block">
+                      <div class="sec-btn">
+                          <div class="icon-box">
+                              <button data-slider-prev="#productSlider1" class="slider-arrow default"><i class="far fa-arrow-left"></i></button>
+                              <button data-slider-next="#productSlider1" class="slider-arrow default"><i class="far fa-arrow-right"></i></button>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="swiper th-slider has-shadow"
+                  id="productSlider1"
+                  data-slider-options='{"breakpoints":{"0":{"slidesPerView":1},"576":{"slidesPerView":"2"},"768":{"slidesPerView":"2"},"992":{"slidesPerView":"3"},"1200":{"slidesPerView":"4"}}}'
+              >
+                  <div class="swiper-wrapper">
+                      <div class="swiper-slide" *ngFor="let item of productData.related_product">
+                          <div class="product-grid style1">
+                              <div class="box-img">
+                                  <img [src]="item.media_list[0].media_url" alt="product Image" />
+                                  <ng-template [ngIf]="item.quantity == 0" [ngIfElse]="otherTag">
+                                    <span class="product-tag bg-danger">OUT OF STOCK</span>
+                                  </ng-template>
+                                  <ng-template #otherTag>
+                                    <span class="product-tag" *ngIf="item.is_feature || item.is_new">
+                                      <ng-container *ngIf="item.is_feature && item.is_new">FEATURED</ng-container>
+                                      <ng-container *ngIf="item.is_feature && !item.is_new">FEATURED</ng-container>
+                                      <ng-container *ngIf="!item.is_feature && item.is_new">NEW</ng-container>
+                                    </span>
+                                  </ng-template>
+                                  <div class="box-icon"><i class="fa-regular fa-heart"></i></div>
+                                  <app-product-action [product]="item"></app-product-action>
+                              </div>
+                              <div class="product-grid-content">
+                                  <div class="woocommerce-product-rating">
+                                    <app-product-rating [review]="item.review"></app-product-rating>
+                                  </div>
+                                  <h3 class="box-title"><a [routerLink]="['/product', item.slug]">{{ item.name }}</a></h3>
+                                  <span class="box-price">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>{{ item.price }}</span>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="d-block d-md-none mt-40 text-center">
+                  <div class="icon-box">
+                      <button data-slider-prev="#productSlider1" class="slider-arrow default"><i class="far fa-arrow-left"></i></button>
+                      <button data-slider-next="#productSlider1" class="slider-arrow default"><i class="far fa-arrow-right"></i></button>
+                  </div>
+              </div>
+          </div>
+        </ng-template>
+    </div>
+  </section>
+</ng-container>

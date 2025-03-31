@@ -1,0 +1,76 @@
+.order-data{
+  display: flex;
+  align-items: center;
+}
+.order-data .order-summary {
+  margin-left: 10px;
+}
+.order-data .product-image {
+  display: inline-block;
+  /* border: 2px solid var(--smoke-color);
+  background-color: var(--smoke-color); */
+  border-radius: 8px;
+  padding: 0px;
+  margin: auto 0;
+}
+
+.order-data .product-image img {
+  width: 100%;
+  height: 100%;
+  min-width: 140px;
+  max-width: 140px;
+}
+
+.order-data .cart-productname {
+  font-weight: 400;
+  font-family: var(--body-font);
+  color: var(--title-color);
+}
+
+.order-details-section .menu-box .cards {
+  border: 1px solid var(--th-border-color);
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.order-data .order-summary .box-price{
+  display: block;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--title-color);
+}
+
+.order-details-section .cart_totals th,.order-details-section  .cart_totals td {
+  padding: 10px;
+}
+
+.rating-select{
+  margin: 20px 0;
+}
+.th-comment-form textarea.form-control, .th-comment-form textarea{
+  border-radius: 10px;
+}
+.th-comment-form .form-title .badge {
+  border-radius: 5px;
+  font-size: 12px;
+  padding: 10px;
+  top: 10px;
+  right: 20px;
+}
+
+.order-action .th-btn {
+  border-radius: 5px;
+  padding: 15px;
+  font-size: 14px;
+  text-transform: uppercase;
+  margin-right: 10px;
+}
+.order-action .th-btn:last-child{
+  margin-right:0;
+}
+
+.order-details-section .address_box {
+  border: 1px solid var(--th-border-color);
+  border-radius: 0;
+}

@@ -1,0 +1,51 @@
+<div class="th-cart-wrapper space-top space-extra-bottom pt-5">
+  <div class="container">
+    <div class="row menu-box">
+      <div class="col-lg-3">
+        <app-profile-sidebar [activeMenu]="'profile'"></app-profile-sidebar>
+      </div>
+      <div class="col-lg-9 menu-details">
+        <div class="cards">
+          <form class="login-form" [formGroup]="ProfileForm" (ngSubmit)="save_profile()">
+            <div class="row">
+              <div class="form-group col-md-6">
+                <label class="form-label" for="first_name">First Name</label>
+                <input type="text" class="form-control" id="first_name" placeholder="Enter here" formControlName="first_name">
+              </div>
+              <div class="form-group col-md-6">
+                <label class="form-label" for="last_name">Last Name</label>
+                <input type="text" class="form-control" id="last_name" placeholder="Enter here" formControlName="last_name">
+              </div>
+              <div class="form-group col-md-6">
+                <label class="form-label" for="email">Email Address</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter here" formControlName="email">
+              </div>
+              <div class="form-group col-md-6">
+                <label class="form-label" for="dob">Date of Birth</label>
+                <input type="text" class="form-control datepicker" id="dob" placeholder="Enter here" formControlName="dob">
+              </div>
+              <div class="form-group col-md-12">
+                <label class="form-label" for="gender">Gender</label>
+                <div class="radio-check d-inline">
+                  <input type="radio" id="male" value="male" formControlName="gender">
+                  <label for="male" class="me-3">Male</label>
+                </div>
+                <div class="radio-check d-inline">
+                  <input type="radio" id="female" value="female" formControlName="gender">
+                  <label for="female" class="me-3">Female</label>
+                </div>
+                <div class="radio-check d-inline">
+                  <input type="radio" id="other" value="other" formControlName="gender">
+                  <label for="other">Other</label>
+                </div>
+              </div>
+              <div class="form-btn mb-12 col-12">
+                <button class="th-btn" type="submit" [disabled]="isSubmitDisable">SUBMIT</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

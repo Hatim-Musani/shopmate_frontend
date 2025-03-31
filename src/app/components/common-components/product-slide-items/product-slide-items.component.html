@@ -1,0 +1,44 @@
+<div class="box-img" *ngIf="product">
+  <img [src]="product.media_list[0].media_url" alt="{{ product.name }}" />
+
+  <ng-template [ngIf]="product.quantity == 0" [ngIfElse]="otherTag">
+    <span class="product-tag bg-danger">OUT OF STOCK</span>
+  </ng-template>
+  <ng-template #otherTag>
+    <span class="product-tag" *ngIf="product.is_feature || product.is_new">
+      <ng-container *ngIf="product.is_new">NEW</ng-container>
+    </span>
+  </ng-template>
+  <app-product-action [product]="product"></app-product-action>
+</div>
+<div class="product-grid-content">
+  <h3 class="box-title">
+    <a [routerLink]="['/product', product.slug]">{{ product.name }}</a>
+  </h3>
+  <div class="woocommerce-product-rating">
+    <app-product-rating [review]="product.review"></app-product-rating>
+  </div>
+  <span class="box-price"><i class="fa-solid fa-indian-rupee-sign"></i>{{ product.price }}</span>
+
+  <ng-container *ngIf="product.quantity>0; else outOfStock">
+    <ng-template [ngIf]="common.checkSkuInCart(product.sku_id)" [ngIfElse]="addToCart">
+      <a class="th-btn2 btn-fw" [routerLink]="'/cart'">
+        <span class="link-effect">
+          <span class="effect-1">Go to Cart</span>
+          <span class="effect-1 style2">Go to Cart</span>
+        </span>
+      </a>
+    </ng-template>
+    <ng-template #addToCart>
+      <button class="th-btn2 btn-fw" (click)="common.beforeAddToCart(product.sku_id,1,product.quantity)">
+        <span class="link-effect">
+          <span class="effect-1">Add To Cart</span>
+          <span class="effect-1 style2">Add To Cart</span>
+        </span>
+      </button>
+    </ng-template>
+  </ng-container>
+  <ng-template #outOfStock>
+    <a href="javascript:;" class="th-btn2 btn-fw bg-danger text-white">OUT OF STOCK</a>
+  </ng-template>
+</div>

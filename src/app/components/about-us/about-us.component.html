@@ -1,0 +1,153 @@
+<app-page-banner [breadcumbData]="breadcumbData" [pageName]="'About Us'"></app-page-banner>
+<div class="overflow-hidden space">
+  <div class="container">
+    <div class="row flex-row-reverse">
+      <div class="col-xl-7 mb-35 mb-xl-0 ps-xl-5">
+        <div class="img-box7 text-end">
+          <div class="img1"><img src="assets/img/normal/about_2.png" alt="About" /></div>
+        </div>
+      </div>
+      <div class="col-xl-5 text-xl-start">
+          <div class="">
+              <div class="title-area mb-20"><h2 class="sec-title style1">Our Story</h2></div>
+              <p class="">
+                  The fashion industry saw rapid changes, influenced by cultural movements, technological advancements, and global events. Iconic designers like Coco Chanel, Christian Dior, and Yves Saint Laurent left lasting
+                  impacts. Today, fashion is a global industry with designers and brands from all over the world contributing to a diverse and dynamic marketplace.
+              </p>
+              <p>Fashion is heavily influenced by cultural movements, social changes, and historical events. For example, the 1960s saw the rise of the hippie movement, which brought bohemian styles to the forefront</p>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pt-60">
+  <div class="container">
+      <div class="counter-card-wrap">
+          <div class="counter-card">
+              <div class="media-body">
+                  <h2 class="box-number"><span class="counter-number">1</span>k+</h2>
+                  <p class="box-text">Quality full Products</p>
+              </div>
+          </div>
+          <div class="counter-card">
+              <div class="media-body">
+                  <h2 class="box-number"><span class="counter-number">2</span>k+</h2>
+                  <p class="box-text">Satisfied Customer</p>
+              </div>
+          </div>
+          <div class="counter-card">
+              <div class="media-body">
+                  <h2 class="box-number"><span class="counter-number">223</span>+</h2>
+                  <p class="box-text">Product Categories</p>
+              </div>
+          </div>
+          <div class="counter-card">
+              <div class="media-body">
+                  <h2 class="box-number"><span class="counter-number">5</span>k+</h2>
+                  <p class="box-text">Product Collections</p>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+<div class="overflow-hidden bg-white space">
+  <div class="container">
+      <div class="row gy-4 align-items-center">
+          <div class="col-xl-12 text-xl-start">
+              <div class="">
+                  <div class="title-area mb-37">
+                      <h2 class="sec-title style1">Why Choose Us</h2>
+                      <p class="">
+                          Do so written as raising parlors spirits mr elderly. Made late in of high hold. Carried females of up highest calling. Limits marked led silent dining her she far. Sir but elegance marriage dwelling
+                          likewise position old pleasure men dissimilar themselves. Simplicity no of casted as great day hours men. Stuff front to do allow to asked he. Is allowance instantly strangers applauded discourse.
+                          Dissimilar themselves simplicity no of contrasted as.
+                      </p>
+                  </div>
+                  <div class="row gy-4 justify-content-center">
+                      <div class="col-xl-6">
+                          <h4 class="box-title">Our Mission</h4>
+                          <p>
+                              Ignorant saw her her drawings marriage laughter. Case oh an that or away sigh do here upon. Acuteness you exquisite ourselves now end forfeited. Enquire ye without it is garrets up himself. Interest
+                              our nor received followed was.
+                          </p>
+                      </div>
+                      <div class="col-xl-6">
+                          <h4 class="box-title">Our Principles</h4>
+                          <p>
+                              Ignorant saw her her drawings marriage laughter. Case oh an that or away sigh do here upon. Acuteness you exquisite ourselves now end forfeited. Enquire ye without it is garrets up himself. Interest
+                              our nor received followed was.
+                          </p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+<section
+  class="overflow-hidden position-relative bg-white space overflow-hidden"
+  id="testi-sec" *ngIf="testimonialData"
+>
+  <div
+    class="shape-mockup hero-shape2 jump d-none d-xl-block"
+    data-top="0%"
+    data-left="0%"
+  >
+    <img src="assets/img/shape/shape-19.png" alt="shape" />
+  </div>
+  <div class="container th-container">
+    <div
+      class="row justify-content-lg-between justify-content-center align-items-center"
+    >
+      <div class="col-auto">
+        <div class="title-area mb-10 text-xl-start text-center">
+          <h2 class="sec-title style2">Customers Latest Reviews</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container th-container">
+    <div class="line-bottom"></div>
+    <div class="slider-wrap">
+      <div
+        class="swiper th-slider has-shadow testiSlider2"
+        id="testiSlider2"
+        data-slider-options='{"breakpoints":{"0":{"slidesPerView":1},"767":{"slidesPerView":"1"},"992":{"slidesPerView":"1"},"1200":{"slidesPerView":"1"},"1400":{"slidesPerView":"2"}}}'
+      >
+        <div class="swiper-wrapper">
+          <div class="swiper-slide" *ngFor="let item of testimonialData">
+            <div class="testi-box">
+              <div class="testi-wrapp">
+                <div class="box-quote">
+                  <img src="assets/img/icon/quote2.svg" alt="" />
+                </div>
+                <div class="box-review">
+                  <star-rating
+                    [rating]="item.rating"
+                    [starType]="'svg'"
+                    [hoverEnabled]="false"
+                    [readOnly]="true">
+                  </star-rating>
+                </div>
+              </div>
+              <div class="box-text" [innerHTML]="item.description"></div>
+              <div class="box-profile">
+                <div class="box-avater">
+                  <img
+                    [src]="item.image_url"
+                    alt="{{ item.alt_tag??'' }}"
+                  />
+                </div>
+                <div class="media-body">
+                  <h3 class="box-title">{{ item.customer_name }}</h3>
+                  <p class="box-desig">{{ item.review_date }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slider-pagination"></div>
+      </div>
+    </div>
+  </div>
+</section>

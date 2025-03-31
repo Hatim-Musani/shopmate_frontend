@@ -1,0 +1,67 @@
+<section
+  class="overflow-hidden position-relative bg-white space overflow-hidden"
+  id="testi-sec" *ngIf="testimonialData"
+>
+  <div
+    class="shape-mockup hero-shape2 jump d-none d-xl-block"
+    data-top="0%"
+    data-left="0%"
+  >
+    <img src="assets/img/shape/shape-19.png" alt="shape" />
+  </div>
+  <div class="container th-container">
+    <div
+      class="row justify-content-lg-between justify-content-center align-items-center"
+    >
+      <div class="col-auto">
+        <div class="title-area mb-10 text-xl-start text-center">
+          <h2 class="sec-title style2">Customers Latest Reviews</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container th-container">
+    <div class="line-bottom"></div>
+    <div class="slider-wrap">
+      <div
+        class="swiper th-slider has-shadow testiSlider2"
+        id="testiSlider2"
+        data-slider-options='{"breakpoints":{"0":{"slidesPerView":1},"767":{"slidesPerView":"1"},"992":{"slidesPerView":"1"},"1200":{"slidesPerView":"1"},"1400":{"slidesPerView":"2"}}}'
+      >
+        <div class="swiper-wrapper">
+          <div class="swiper-slide" *ngFor="let item of testimonialData">
+            <div class="testi-box">
+              <div class="testi-wrapp">
+                <div class="box-quote">
+                  <img src="assets/img/icon/quote2.svg" alt="" />
+                </div>
+                <div class="box-review">
+                  <star-rating
+                    [rating]="item.rating"
+                    [starType]="'svg'"
+                    [hoverEnabled]="false"
+                    [readOnly]="true">
+                  </star-rating>
+                </div>
+              </div>
+              <div class="box-text" [innerHTML]="item.description"></div>
+              <div class="box-profile">
+                <div class="box-avater">
+                  <img
+                    [src]="item.image_url"
+                    alt="{{ item.alt_tag??'' }}"
+                  />
+                </div>
+                <div class="media-body">
+                  <h3 class="box-title">{{ item.customer_name }}</h3>
+                  <p class="box-desig">{{ item.review_date }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slider-pagination"></div>
+      </div>
+    </div>
+  </div>
+</section>

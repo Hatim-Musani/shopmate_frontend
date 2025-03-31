@@ -1,0 +1,116 @@
+<footer class="footer-wrapper bg-white footer-layout2">
+  <div class="widget-area">
+    <div class="container th-container2">
+      <div class="row justify-content-between">
+        <div class="col-md-6 col-xl-3">
+          <div class="widget footer-widget" *ngIf="commonData && commonData.company_details">
+            <div class="th-widget-about">
+              <div class="about-logo2 mb-40">
+                <a href="electronics-shop.html"
+                  ><img src="assets/img/logo.svg" alt="Shopmate"
+                /></a>
+              </div>
+              <div class="info-box style2">
+                <div class="box-icon">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <p class="box-text">
+                  <a href="tel:{{ commonData.company_details.phone_number }}" class="box-link"
+                    >{{ commonData.company_details.phone_number }}</a
+                  >
+                </p>
+              </div>
+              <div class="info-box style2">
+                <div class="box-icon">
+                  <i class="fa-sharp fa-solid fa-envelope"></i>
+                </div>
+                <p class="box-text">
+                  <a
+                    href="mailto:{{ commonData.company_details.email }}"
+                    class="box-link"
+                    >{{ commonData.company_details.email }}</a
+                  >
+                </p>
+              </div>
+              <div class="info-box style2">
+                <div class="box-icon">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="box-text" [innerHTML]="commonData.company_details.address"></div>
+              </div>
+              <div class="th-social style2 mt-40">
+                <a href="{{ commonData.company_details.facebook_link }}" target="_blank" *ngIf="commonData.company_details.facebook_link"><i class="fab fa-facebook-f"></i></a>
+                <a href="{{ commonData.company_details.instagram_link }}" target="_blank" *ngIf="commonData.company_details.instagram_link"><i class="fab fa-instagram"></i></a>
+                <a href="{{ commonData.company_details.youtube_link }}" target="_blank" *ngIf="commonData.company_details.youtube_link"><i class="fab fa-youtube"></i></a>
+                <a href="{{ commonData.company_details.twitter_link }}" target="_blank" *ngIf="commonData.company_details.twitter_link"><i class="fab fa-twitter"></i></a>
+                <a href="{{ commonData.company_details.linkedin_link }}" target="_blank" *ngIf="commonData.company_details.linkedin_link"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-auto">
+          <div class="widget widget_nav_menu footer-widget">
+            <h3 class="widget_title">Quick Links</h3>
+            <div class="menu-all-pages-container">
+              <ul class="menu">
+                <li><a [routerLink]="'/'">Home</a></li>
+                <li><a [routerLink]="'/aboutus'">About Us</a></li>
+                <li><a [routerLink]="'/new-arrivals'">New Arrivals</a></li>
+                <li><a [routerLink]="'/contact'">Contact Us</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-auto" *ngIf="commonData != undefined && commonData.category_list != undefined">
+          <div class="widget widget_nav_menu footer-widget">
+            <h3 class="widget_title">Shop Now</h3>
+            <div class="menu-all-pages-container">
+              <ul class="menu">
+                <li *ngFor="let item of commonData.category_list"><a [routerLink]="['/product/category', item.slug]">{{ item.name }}</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-auto" *ngIf="commonData != undefined && commonData.policy_list != undefined">
+          <div class="widget widget_nav_menu footer-widget">
+            <h3 class="widget_title">Our Policies</h3>
+            <div class="menu-all-pages-container">
+              <ul class="menu">
+                <li *ngFor="let policy of commonData.policy_list"><a [routerLink]="['/pages', policy.slug]">{{ policy.title }}</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="copyright-wrap">
+    <div class="container th-container2">
+      <div class="row gy-2 align-items-center">
+        <div class="col-lg-12">
+          <p class="copyright-text"><i class="fal fa-copyright"></i> {{ year }}
+            <a routerLink="/">Shopmate</a>. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="modal fade" id="LogoutModal" tabindex="-1" aria-labelledby="LogoutModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="LogoutModalLabel">Ohh No!</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+              Are you sure you want to logout?
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="button" (click)="logout()" class="btn btn-primary">Logout</button>
+          </div>
+      </div>
+  </div>
+</div>
+<app-login></app-login>

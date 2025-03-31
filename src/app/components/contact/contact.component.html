@@ -1,0 +1,52 @@
+<app-page-banner [breadcumbData]="breadcumbData" [pageName]="'Contact Us'"></app-page-banner>
+<div class="space" *ngIf="commonData && commonData.company_details">
+  <div class="container">
+      <div class="row gy-30 gx-30">
+          <div class="col-md-12 col-xl-4 contact-info_wrapp">
+              <div class="contact-info">
+                  <div class="contact-info_icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div class="media-body">
+                      <p class="contact-info_label">Address</p>
+                      <a href="javascript:;" class="contact-info_link">
+                        <div [innerHTML]="commonData.company_details.address"></div>
+                      </a>
+                  </div>
+              </div>
+          </div>
+          <div class="col-md-6 col-xl-4 contact-info_wrapp">
+              <div class="contact-info">
+                  <div class="contact-info_icon">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                  <div class="media-body">
+                      <p class="contact-info_label">Phone</p>
+                      <a target="_blank" href="tel:{{ commonData.company_details.phone_number }}" class="contact-info_link">{{ commonData.company_details.phone_number }}</a>
+                  </div>
+              </div>
+          </div>
+          <div class="col-md-6 col-xl-4 contact-info_wrapp">
+              <div class="contact-info">
+                  <div class="contact-info_icon">
+                    <i class="fa-sharp fa-solid fa-envelope"></i>
+                  </div>
+                  <div class="media-body">
+                      <p class="contact-info_label">Email</p>
+                      <a target="_blank" href="mailto:{{ commonData.company_details.email }}" class="contact-info_link">{{ commonData.company_details.email }}</a>
+                  </div>
+              </div>
+          </div>
+          <div class="">
+              <div class="contact-map style2">
+                  <iframe
+                      [src]="safeMapUrl"
+                      allowfullscreen=""
+                      loading="lazy"
+                  ></iframe>
+                  <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>

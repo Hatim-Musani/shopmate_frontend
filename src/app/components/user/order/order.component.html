@@ -1,0 +1,82 @@
+<div class="th-cart-wrapper space-top space-extra-bottom pt-5">
+  <div class="container">
+    <div class="row menu-box">
+      <div class="col-lg-3">
+        <app-profile-sidebar [activeMenu]="'order'"></app-profile-sidebar>
+      </div>
+      <div class="col-lg-9 menu-details">
+        <div class="row">
+          <ng-template [ngIf]="orderData != undefined && orderData.length>0" [ngIfElse]="noOrder">
+            <div class="col-md-12" *ngFor="let order of orderData">
+              <div class="cards">
+                <a class="card-link" [routerLink]="['/order/details', order.order_hash]">
+                  <div class="order-data">
+                    <div class="product-image">
+                      <img [src]="order.details.media_list[0].media_url" alt="{{ order.details.media_list[0].alt_tag }}" />
+                    </div>
+                    <div class="order-summary">
+                      <h3 class="box-title mb-1">
+                      <a class="cart-productname" [routerLink]="['/order/details', order.order_hash]">{{ order.details.name }}</a></h3>
+                      <span class="product-text">{{ order.details.brands }} {{ order.details.model }}</span>
+                      <div class="row">
+                        <div class="col-md-6">
+                          <table>
+                            <tr>
+                              <th>Order #:</th>
+                              <td>{{ order.order_no }}</td>
+                            </tr>
+                            <tr>
+                              <th>Order Placed</th>
+                              <td>{{ order.order_date }}</td>
+                            </tr>
+                            <tr>
+                              <th>Order Total</th>
+                              <td><i class="fa-solid fa-indian-rupee-sign"></i>{{ order.grand_total }}</td>
+                            </tr>
+                            <tr>
+                              <th>Order Status</th>
+                              <td style="text-transform: uppercase;"><span [ngStyle]="{ 'color': order.status_color_code }">{{ order.status_name }}</span></td>
+                            </tr>
+                          </table>
+                        </div>
+                        <div class="col-md-6">
+                          <table>
+                            <tr>
+                              <th>Bill / Ship to:</th>
+                              <td>{{ order.billing.first_name }} {{ order.billing.last_name }}</td>
+                            </tr>
+                            <tr>
+                              <th>Payment Type</th>
+                              <td style="text-transform: uppercase;">{{ order.transaction.payment_method??'' }}</td>
+                            </tr>
+                            <tr>
+                              <th>Payment Status</th>
+                              <td style="text-transform: uppercase;"><span [ngStyle]="{ 'color': order.transaction.status_color }">{{ order.transaction.payment_status??'' }}</span></td>
+                            </tr>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <hr />
+                <div class="order-action">
+                  <a href="{{ order.invoice.invoice_url }}" target="_blank" download="" class="th-btn" *ngIf="order.invoice != undefined && order.invoice.length != 0">Download Invoice</a>
+                  <a [routerLink]="['/product', order.details.slug]" class="th-btn">Buy it again</a>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+          <ng-template #noOrder>
+            <div class="col-md-12">
+              <div class="cards text-center">
+                  <h3>You have no order.</h3>
+                  <a [routerLink]="'/product'" class="th-btn">Shop Now</a>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

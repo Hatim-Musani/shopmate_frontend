@@ -1,0 +1,258 @@
+<ng-template [ngIf]="getHomeData">
+  <app-slider [sliderData]="homeData?.top_slider"></app-slider>
+  <app-category-slider></app-category-slider>
+  <section class="space overflow-hidden">
+    <div class="container th-container">
+      <div class="cta-sec1">
+        <div
+          class="row justify-content-lg-between justify-content-center align-items-center"
+        >
+          <div class="col-lg-3 col-xl-4">
+            <div class="cta-wrapp" data-bg-src="assets/img/shape/cta-shape1.png">
+              <div class="cta-img1 tilt-active">
+                <img src="assets/img/normal/cta_1.png" alt="CTA" />
+              </div>
+              <h4 class="box-title">Special <span>Gift Voucher</span></h4>
+            </div>
+          </div>
+          <div class="col-lg-6 col-xl-6">
+            <div
+              class="cta-content"
+              data-bg-src="assets/img/shape/cta-shape2.png"
+            >
+              <p class="sec-text text-white">
+                <span class="text-theme">ONLINE SHOPPING SALE:</span> Mobile,
+                Tablets, Camera & accessories at huge discount
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-xl-2">
+            <div class="cta-group">
+              <a [routerLink]="'/product'" class="th-btn style3">SHOP NOW</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="">
+    <div class="container th-container">
+      <div class="row gy-4">
+        <div class="col-xl-6">
+          <div
+            class="cta-area style1 mega-hover"
+            data-bg-src="assets/img/bg/cta_bg_1.jpg"
+          >
+            <div class="">
+              <div class="title-area mb-32">
+                <span class="sub-title2">New Arrivals</span>
+                <h4 class="box-title fw-medium text-white mb-20">
+                  Tablets
+                </h4>
+                <h3 class="sec-title style1 text-white fw-medium">
+                  UP TO 70% OFF
+                </h3>
+              </div>
+            </div>
+            <div class="cta-img tilt-active">
+              <img src="assets/img/normal/cta_2_1.png" alt="" />
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-6">
+          <div
+            class="cta-area style1 mega-hover"
+            data-bg-src="assets/img/bg/cta_bg_1.jpg"
+          >
+            <div class="">
+              <div class="title-area mb-32">
+                <span class="sub-title2">Best Deal for Today</span>
+                <h4 class="box-title fw-medium text-white mb-20">
+                  Smart Watches
+                </h4>
+                <h3 class="sec-title style1 text-white fw-medium">
+                  Big sale 45% off
+                </h3>
+              </div>
+            </div>
+            <div class="cta-img tilt-active">
+              <img src="assets/img/normal/cta_2_2.png" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-featured-product [featuredProduct]="homeData?.feature_products"></app-featured-product>
+  <div class="overflow-hidden">
+    <div class="container th-container">
+      <div class="cta-area2" data-bg-src="assets/img/bg/black-friday-offer.jpg">
+        <div class="row justify-content-between align-items-center">
+          <div class="col-lg-4">
+            <div class="cta-box">
+              <div class="cta-img tilt-active">
+                <img src="assets/img/normal/cta_4_1.png" alt="" />
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="cta-box">
+              <div class="cta-img tilt-active">
+                <img src="assets/img/normal/cta_4_2.png" alt="" />
+              </div>
+              <a [routerLink]="'/product'" class="th-btn btn-white th-icon style3"
+                >Explore All</a
+              >
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="cta-box">
+              <div class="cta-img tilt-active">
+                <img src="assets/img/normal/cta_4_3.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="marquee-wrapper style2">
+          <div class="marquee">
+            <div class="marquee-group style2">
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart Watch
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart
+                Gadgets
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Big Discount
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Earbuds
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart Watch
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart
+                Gadgets
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Big Discount
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Earbuds
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart Watch
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart
+                Gadgets
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart Watch
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Earbuds
+              </div>
+            </div>
+            <div aria-hidden="true" class="marquee-group style2">
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Big Discount
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart
+                Gadgets
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart Watch
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Earbuds
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart Watch
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart
+                Gadgets
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Big Discount
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Earbuds
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart Watch
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Smart
+                Gadgets
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Big Discount
+              </div>
+              <div class="text">
+                <img src="assets/img/icon/marquee-icon2.svg" alt="" />Earbuds
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-testimonial [testimonialData]="homeData?.testimonials"></app-testimonial>
+  <section class="space">
+    <div class="feature-area">
+      <div class="container th-container">
+        <div class="row gy-4">
+          <div class="col-md-6 col-xl-3 feature-card_wrapp">
+            <div class="feature-card">
+              <div class="box-icon">
+                <img src="assets/img/icon/feature_card_1.svg" alt="icon" />
+              </div>
+              <div class="box-content">
+                <h3 class="box-title">Fast Shipping</h3>
+                <p class="box-text">Shipping in 3-4 days (In India)</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3 feature-card_wrapp">
+            <div class="feature-card">
+              <div class="box-icon">
+                <img src="assets/img/icon/feature_card_2.svg" alt="icon" />
+              </div>
+              <div class="box-content">
+                <h3 class="box-title">Money Back Guarantee</h3>
+                <p class="box-text">Back guarantee in 7 days</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3 feature-card_wrapp">
+            <div class="feature-card">
+              <div class="box-icon">
+                <img src="assets/img/icon/feature_card_3.svg" alt="icon" />
+              </div>
+              <div class="box-content">
+                <h3 class="box-title">Discount Offer</h3>
+                <p class="box-text">Huge order over $150</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3 feature-card_wrapp">
+            <div class="feature-card">
+              <div class="box-icon">
+                <img src="assets/img/icon/feature_card_4.svg" alt="icon" />
+              </div>
+              <div class="box-content">
+                <h3 class="box-title">Online Support</h3>
+                <p class="box-text">Support online 24 hours a day</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</ng-template>
